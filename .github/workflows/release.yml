@@ -55,8 +55,10 @@ jobs:
     uses: jflowers/ship/.github/workflows/npm-release.yml@89679f740f9a24b84eeb70d28ccefec616313f01 # v0.13.0
     with:
       tag: ${{ inputs.tag }}
-      # Check names from ci.yml jobs.
-      ci_checks: '["test (22)", "test (24)", "gaze gate"]'
+      # Check names from ci.yml jobs that report success on a push to main.
+      # The gaze gate runs on pull requests only (it needs a base commit),
+      # so it is not listed: it gated every commit before it reached main.
+      ci_checks: '["test (22)", "test (24)", "CI OK"]'
       version_from: tag
       # Always staged, never `npm publish` (ship's default for a package in
       # an organization, stated here because the release spec requires it).
